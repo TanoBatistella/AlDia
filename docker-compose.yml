@@ -1,0 +1,25 @@
+name: aldia
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: aldia-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: aldia
+      POSTGRES_PASSWORD: aldia
+      POSTGRES_DB: aldia
+      TZ: America/Argentina/Buenos_Aires
+    ports:
+      - "5436:5432"
+    volumes:
+      - aldia-data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aldia -d aldia"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  aldia-data:
