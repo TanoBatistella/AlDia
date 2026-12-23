@@ -13,6 +13,7 @@ const app = await buildApp({
   jwtSecret: config.jwtSecret,
   secureCookie: config.cookieSecure,
   webDist: config.webDist,
+  clientIpHeader: config.clientIpHeader,
   logger: { level: config.isProduction ? 'info' : 'warn' },
 })
 

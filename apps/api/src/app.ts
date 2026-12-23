@@ -26,11 +26,12 @@ export interface AppOptions {
   secureCookie?: boolean
   webDist?: string
   authAttemptsPerMinute?: number
+  clientIpHeader?: string
   logger?: FastifyServerOptions['logger']
 }
 
 export async function buildApp(options: AppOptions) {
-  const app = Fastify({ logger: options.logger ?? false, trustProxy: true })
+  const app = Fastify({ logger: options.logger ?? false })
 
   app.decorate('db', options.db)
   app.setErrorHandler(errorHandler)
@@ -40,7 +41,13 @@ export async function buildApp(options: AppOptions) {
       directives: { 'img-src': ["'self'", 'data:'], 'upgrade-insecure-requests': null },
     },
   })
-  await app.register(rateLimit, { global: false })
+  await app.register(rateLimit, {
+    global: false,
+    keyGenerator: (request) => {
+      const forwardedIp = options.clientIpHeader && request.headers[options.clientIpHeader]
+      return typeof forwardedIp === 'string' ? forwardedIp : request.ip
+    },
+  })
   await app.register(authPlugin, { secret: options.jwtSecret, secureCookie: options.secureCookie ?? false })
 
   await app.register(

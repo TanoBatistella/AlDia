@@ -10,7 +10,7 @@ export interface TestContext {
   db: Db
 }
 
-export function useTestApp(options: { authAttemptsPerMinute?: number } = {}): TestContext {
+export function useTestApp(options: { authAttemptsPerMinute?: number; clientIpHeader?: string } = {}): TestContext {
   const context = {} as TestContext
 
   beforeAll(async () => {
@@ -19,6 +19,7 @@ export function useTestApp(options: { authAttemptsPerMinute?: number } = {}): Te
       db: context.db,
       jwtSecret: 'clave-de-pruebas',
       authAttemptsPerMinute: options.authAttemptsPerMinute ?? 1000,
+      clientIpHeader: options.clientIpHeader,
     })
     await context.app.ready()
   })
