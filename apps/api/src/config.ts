@@ -21,6 +21,7 @@ export const config = {
   testDatabaseUrl: process.env.TEST_DATABASE_URL ?? 'postgres://aldia:aldia@localhost:5436/aldia_test',
   jwtSecret: required('JWT_SECRET', 'aldia-clave-solo-para-desarrollo-local'),
   cookieSecure: process.env.COOKIE_SECURE ? process.env.COOKIE_SECURE === 'true' : isProduction,
+  seedDemo: process.env.SEED_DEMO === 'true',
   webDist: process.env.WEB_DIST ?? fileURLToPath(new URL('../../web/dist', import.meta.url)),
 }
 

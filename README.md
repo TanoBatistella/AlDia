@@ -15,6 +15,12 @@ Un organizador de finanzas personales pensado para Argentina: registrás lo que 
 ![Docker](https://img.shields.io/badge/Docker-2496ed?logo=docker&logoColor=white)
 [![CI](https://github.com/TanoBatistella/AlDia/actions/workflows/ci.yml/badge.svg)](https://github.com/TanoBatistella/AlDia/actions/workflows/ci.yml)
 
+### [Ver la app online →](https://aldia-ipf4.onrender.com)
+
+<sub>Usa un plan gratuito: si estaba dormida, la primera carga puede tardar cerca de un minuto.</sub>
+
+Entrá con la cuenta de ejemplo, que ya trae un año de movimientos: `tiziano@aldia.test` / `Yerba-Mate-7351`
+
 <img src="docs/panel.png" alt="Panel de inicio con el resumen del mes, el gasto mensual y la dona por categoría" />
 
 </div>
@@ -61,7 +67,7 @@ npm run setup
 npm run dev
 ```
 
-Abrí <http://localhost:5180> e ingresá con la cuenta de ejemplo, que ya trae un año de movimientos: `tiziano@aldia.test` / `Yerba-Mate-7351`.
+Abrí <http://localhost:5180> e ingresá con la misma cuenta de ejemplo.
 
 ---
 

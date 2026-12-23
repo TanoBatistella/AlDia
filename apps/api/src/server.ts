@@ -2,9 +2,11 @@ import { buildApp } from './app.js'
 import { config } from './config.js'
 import { migrate } from './database/migrate.js'
 import { createPool } from './database/pool.js'
+import { ensureDemo } from './database/seed.js'
 
 const db = createPool(config.databaseUrl)
 await migrate(db)
+if (config.seedDemo) await ensureDemo(db)
 
 const app = await buildApp({
   db,

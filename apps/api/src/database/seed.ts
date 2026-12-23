@@ -233,3 +233,10 @@ export async function seedDemo(db: Db, today = todayIso()) {
     return { userId, movements: movements.length }
   })
 }
+
+export async function ensureDemo(db: Db): Promise<boolean> {
+  const { rowCount } = await db.query('SELECT 1 FROM users WHERE lower(email) = $1', [DEMO_USER.email])
+  if (rowCount) return false
+  await seedDemo(db)
+  return true
+}
